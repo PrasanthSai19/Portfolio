@@ -1,0 +1,106 @@
+.section {
+  padding: clamp(80px, 12vw, 140px) clamp(28px, 7vw, 96px);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.eyebrow::before { content: '//'; opacity: 0.5; }
+
+.heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4.5vw, 64px);
+  font-weight: 300;
+  color: var(--off-white);
+  margin-bottom: clamp(48px, 7vw, 96px);
+  letter-spacing: -0.02em;
+}
+.heading em { color: var(--orange-warm); font-style: italic; }
+
+.timeline { display: flex; flex-direction: column; gap: 0; }
+
+.entry {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 40px;
+  padding-bottom: 64px;
+  position: relative;
+}
+.entry::before {
+  content: '';
+  position: absolute;
+  left: 219px;
+  top: 8px; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(232,104,26,0.4), rgba(232,104,26,0.05) 80%, transparent);
+}
+.entry:last-child::before { display: none; }
+
+.entryLeft {}
+.company {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--orange-warm);
+  margin-bottom: 4px;
+}
+.period {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: rgba(240,236,228,0.35);
+  line-height: 1.7;
+}
+
+.entryRight { padding-left: 32px; position: relative; }
+.dot {
+  position: absolute;
+  left: -5px; top: 6px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 12px rgba(232,104,26,0.5);
+}
+
+.role {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(20px, 2.5vw, 30px);
+  font-weight: 400;
+  color: var(--off-white);
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+}
+
+.bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.bullet {
+  display: flex;
+  gap: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(13px, 1.2vw, 15px);
+  font-weight: 300;
+  color: rgba(240,236,228,0.6);
+  line-height: 1.7;
+}
+.bullet::before {
+  content: '▸';
+  color: var(--orange);
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 12px;
+}
+.bulletHighlight { color: var(--off-white); font-weight: 400; }
+
+@media (max-width: 768px) {
+  .entry { grid-template-columns: 1fr; gap: 12px; }
+  .entry::before { display: none; }
+  .entryRight { padding-left: 0; }
+  .dot { display: none; }
+}

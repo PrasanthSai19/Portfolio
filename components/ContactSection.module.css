@@ -1,0 +1,79 @@
+.section {
+  padding: clamp(80px, 12vw, 160px) clamp(28px, 7vw, 96px);
+  max-width: 1280px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.2em;
+  color: var(--orange); text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.eyebrow::before { content: '//'; opacity: 0.5; }
+
+.heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 7vw, 100px);
+  font-weight: 300; color: var(--off-white);
+  line-height: 1.0;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+.heading em { color: var(--orange-warm); font-style: italic; }
+
+.sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(14px, 1.4vw, 17px);
+  font-weight: 300;
+  color: rgba(240,236,228,0.5);
+  max-width: 500px;
+  margin: 0 auto 52px;
+  line-height: 1.8;
+}
+
+.emailLink {
+  display: inline-block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(20px, 2.5vw, 32px);
+  font-weight: 300;
+  color: var(--orange-warm);
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid rgba(244,132,58,0.3);
+  padding-bottom: 4px;
+  margin-bottom: 52px;
+  transition: border-color 0.25s, color 0.25s;
+}
+.emailLink:hover { color: var(--off-white); border-color: var(--off-white); }
+
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.link {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  padding: 12px 24px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 2px;
+  color: rgba(240,236,228,0.5);
+  transition: all 0.25s;
+  text-transform: uppercase;
+}
+.link:hover { border-color: var(--orange); color: var(--orange-warm); }
+
+.footer {
+  text-align: center;
+  padding: 40px clamp(28px,7vw,96px);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(240,236,228,0.2);
+}
+.footerAccent { color: var(--orange); }

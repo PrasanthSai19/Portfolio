@@ -1,0 +1,110 @@
+.section {
+  padding: clamp(80px, 12vw, 140px) clamp(28px, 7vw, 96px);
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(48px, 8vw, 120px);
+  align-items: center;
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before { content: '//'; opacity: 0.5; }
+
+.heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--off-white);
+  margin-bottom: 28px;
+  letter-spacing: -0.02em;
+}
+.heading em { color: var(--orange-warm); font-style: italic; }
+
+.body {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(14px, 1.3vw, 16px);
+  font-weight: 300;
+  line-height: 1.85;
+  color: rgba(240,236,228,0.58);
+  margin-bottom: 16px;
+}
+
+.links {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+}
+.socialLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(240,236,228,0.5);
+  padding: 10px 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 2px;
+  transition: all 0.25s;
+}
+.socialLink:hover { border-color: var(--orange); color: var(--orange-warm); }
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.metricCard {
+  background: var(--dark-card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 4px;
+  padding: 28px 24px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.metricCard::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--orange), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.metricCard:hover { border-color: rgba(232,104,26,0.25); }
+.metricCard:hover::before { opacity: 1; }
+
+.metricNum {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 600;
+  color: var(--orange-warm);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.metricLabel {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(240,236,228,0.4);
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .section { grid-template-columns: 1fr; }
+}

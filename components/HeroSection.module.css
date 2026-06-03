@@ -1,0 +1,298 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 640px;
+  overflow: hidden;
+  background: #090807;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.ambientBg {
+  position: absolute;
+  inset: -8%;
+  width: 116%; height: 116%;
+  object-fit: cover;
+  filter: blur(36px) brightness(0.45) saturate(1.5);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.videoWrap {
+  position: absolute;
+  bottom: 0; right: 0;
+  width: clamp(300px, 42vw, 720px);
+  height: 100%;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+.fgVideo {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  mask-image: linear-gradient(to left, black 30%, rgba(0,0,0,0.5) 60%, transparent 100%),
+              linear-gradient(to top, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, black 30%, rgba(0,0,0,0.5) 60%, transparent 100%),
+                      linear-gradient(to top, transparent 0%, black 12%, black 88%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+.gradLeft {
+  position: absolute; top:0; left:0; bottom:0; width:65%;
+  background: linear-gradient(to right, rgba(9,8,7,1) 0%, rgba(9,8,7,0.85) 50%, rgba(9,8,7,0.3) 80%, transparent 100%);
+  z-index: 4; pointer-events: none;
+}
+.gradBottom {
+  position: absolute; bottom:0; left:0; right:0; height:40%;
+  background: linear-gradient(to top, rgba(9,8,7,1) 0%, rgba(9,8,7,0.5) 50%, transparent 100%);
+  z-index: 4; pointer-events: none;
+}
+.gradTop {
+  position: absolute; top:0; left:0; right:0; height:25%;
+  background: linear-gradient(to bottom, rgba(9,8,7,0.9) 0%, transparent 100%);
+  z-index: 4; pointer-events: none;
+}
+.warmGlow {
+  position: absolute; bottom:0; right:0; width:45%; height:55%;
+  background: radial-gradient(ellipse at right bottom, rgba(232,104,26,0.1) 0%, transparent 70%);
+  z-index: 1; pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 5;
+  padding: 0 clamp(28px, 7vw, 96px);
+  max-width: 700px;
+  opacity: 0;
+}
+
+.available {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--green-ok);
+  margin-bottom: clamp(16px, 3vw, 28px);
+  opacity: 0.9;
+}
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green-ok);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.4)} }
+
+.tagline {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(10px, 1.1vw, 13px);
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: clamp(12px, 2vw, 20px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tagline::before { content:''; display:inline-block; width:28px; height:1px; background:var(--orange); opacity:0.7; }
+
+.nameFirst {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(52px, 9vw, 136px);
+  line-height: 0.88;
+  color: var(--off-white);
+  letter-spacing: -0.02em;
+}
+.nameLast {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: clamp(52px, 9vw, 136px);
+  line-height: 0.88;
+  color: var(--orange-warm);
+  letter-spacing: -0.02em;
+  margin-bottom: clamp(16px, 2.5vw, 28px);
+}
+
+.role {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(13px, 1.4vw, 17px);
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(240,236,228,0.6);
+  max-width: 480px;
+  margin-bottom: clamp(24px, 4vw, 44px);
+}
+.roleHighlight { color: var(--orange-warm); font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.15em; }
+
+.stats {
+  display: flex;
+  gap: clamp(20px, 4vw, 48px);
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.stat {}
+.statNum {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 600;
+  color: var(--orange-warm);
+  line-height: 1;
+}
+.statLabel {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(240,236,228,0.4);
+  margin-top: 4px;
+}
+
+.ctas {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.ctaPrimary {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  background: var(--orange);
+  color: var(--dark);
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-weight: 500;
+}
+.ctaPrimary:hover { background: var(--orange-warm); transform: translateY(-1px); }
+.ctaSecondary {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--off-white);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.ctaSecondary:hover { border-color: var(--orange); color: var(--orange-warm); }
+
+.scrollInd {
+  position: absolute;
+  bottom: clamp(20px, 4vw, 40px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  opacity: 0;
+}
+.scrollLabel { font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+.scrollLine { width:1px; height:44px; background: linear-gradient(to bottom, rgba(232,104,26,0.6), transparent); position:relative; overflow:hidden; }
+.scrollPulse { position:absolute; top:-100%; left:0; width:100%; height:100%; background: linear-gradient(to bottom, transparent, var(--orange), transparent); animation: spulse 2s ease-in-out infinite; }
+@keyframes spulse { 0%{top:-100%;opacity:1} 100%{top:100%;opacity:0} }
+
+@media (max-width: 768px) {
+  .videoWrap { width:100%; right:0; }
+  .gradLeft { width:100%; background:linear-gradient(to top, rgba(9,8,7,0.95), rgba(9,8,7,0.7) 60%, rgba(9,8,7,0.4)); }
+  .content { padding: 0 20px; }
+  .stats { gap: 16px; }
+}
+
+/* ── Mute / Unmute Button ─────────────────────────────── */
+.muteBtn {
+  position: absolute;
+  bottom: clamp(24px, 4vw, 44px);
+  right: clamp(20px, 4vw, 44px);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px 10px 14px;
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 999px;
+  color: rgba(255,255,255,0.6);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+  outline: none;
+}
+.muteBtn:hover {
+  background: rgba(232,104,26,0.12);
+  border-color: rgba(232,104,26,0.45);
+  color: var(--orange-warm);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(232,104,26,0.18);
+}
+.muteBtnActive {
+  border-color: rgba(232,104,26,0.5);
+  color: var(--orange-warm);
+  background: rgba(232,104,26,0.1);
+}
+.muteBtnLabel {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* ── Sound hint badge ─────────────────────────────────── */
+.soundBadge {
+  position: absolute;
+  top: clamp(20px, 4vw, 40px);
+  right: clamp(20px, 4vw, 44px);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 10px;
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 999px;
+  cursor: pointer;
+  pointer-events: all;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.badgeHidden {
+  opacity: 0 !important;
+  pointer-events: none;
+  transform: translateY(-6px);
+}
+.soundDot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+  animation: sdPulse 1.5s ease-in-out infinite;
+}
+@keyframes sdPulse {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.6); opacity: 0.4; }
+}
+.soundText {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.55);
+  text-transform: uppercase;
+}

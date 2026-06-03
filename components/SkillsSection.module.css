@@ -1,0 +1,90 @@
+.section {
+  padding: clamp(60px, 10vw, 120px) clamp(28px, 7vw, 96px);
+  background: var(--dark-mid);
+  position: relative;
+  overflow: hidden;
+}
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(to right, transparent, rgba(232,104,26,0.3), transparent);
+}
+
+.inner { max-width: 1280px; margin: 0 auto; }
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before { content: '//'; opacity: 0.5; }
+
+.heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4.5vw, 64px);
+  font-weight: 300;
+  color: var(--off-white);
+  margin-bottom: clamp(40px, 6vw, 80px);
+  letter-spacing: -0.02em;
+}
+.heading em { color: var(--orange-warm); font-style: italic; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.category {
+  background: var(--dark-card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 4px;
+  padding: 28px;
+  transition: border-color 0.3s;
+}
+.category:hover { border-color: rgba(232,104,26,0.2); }
+
+.catIcon {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+.catTitle {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 5px 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 2px;
+  color: rgba(240,236,228,0.65);
+  transition: all 0.2s;
+}
+.tag:hover { background: rgba(232,104,26,0.1); border-color: rgba(232,104,26,0.3); color: var(--orange-warm); }
+
+.tagPrimary {
+  background: rgba(232,104,26,0.12);
+  border-color: rgba(232,104,26,0.3);
+  color: var(--orange-warm);
+}
